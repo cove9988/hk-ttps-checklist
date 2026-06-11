@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hong Kong TTPS — Document Preparation Checklist</title>
+<style>
+  :root {
+    --hk: #de2910;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --line: #e2e5ea;
+    --ink: #1b1f24;
+    --muted: #5c6470;
+    --accent: #0b62d6;
+    --ok: #1a7f37;
+    --warn: #9a6700;
+    --warnbg: #fff7e6;
+    --warnborder: #f0d48a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 32px 16px 72px;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header.page { margin-bottom: 24px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h1 .flag { display:inline-block; width: 26px; height: 18px; background: var(--hk); border-radius: 3px; vertical-align: middle; margin-right: 8px; position: relative; }
+  .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+  .meta { margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
+  .pill { display:inline-block; background:#eef2f7; color:#33405a; border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; margin-right:6px; }
+
+  .disclaimer {
+    background: var(--warnbg);
+    border: 1px solid var(--warnborder);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    color: #6b5400;
+    margin: 18px 0 8px;
+  }
+  .note {
+    background: #eef4ff;
+    border: 1px solid #c7dbff;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.86rem;
+    color: #234;
+    margin: 16px 0;
+  }
+
+  .progress-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 12px; }
+  .progress-track { height: 10px; background: #e6e9ef; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: var(--ok); transition: width .2s ease; }
+  .progress-label { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  section.card h2 { font-size: 1.12rem; margin: 0 0 2px; display:flex; align-items:center; gap:8px; }
+  section.card .role { font-size: 0.82rem; color: var(--muted); margin: 0 0 12px; }
+  .badge { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+  .badge.principal { background:#e8f0fe; color:#1a4ea8; }
+  .badge.dep { background:#fdeef0; color:#a01428; }
+  .badge.ref { background:#eef7ee; color:#1a7f37; }
+
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f0f2f5; }
+  ul.check li:last-child { border-bottom: none; }
+  ul.check input[type="checkbox"] { margin-top: 3px; width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--ok); cursor: pointer; }
+  ul.check label { cursor: pointer; font-size: 0.93rem; }
+  ul.check .doc { font-weight: 600; }
+  ul.check .hint { display:block; color: var(--muted); font-size: 0.82rem; font-weight: 400; margin-top: 2px; }
+  li.done label { color: var(--muted); text-decoration: line-through; text-decoration-color: #bbb; }
+
+  .tag { display:inline-block; font-size: 0.7rem; font-weight:600; padding: 1px 7px; border-radius: 5px; margin-left: 6px; vertical-align: middle; }
+  .tag.req { background:#fde8e8; color:#b3261e; }
+  .tag.opt { background:#eef2f7; color:#5c6470; }
+  .tag.cond { background:#fff3d6; color:#9a6700; }
+
+  .filespec { font-size: 0.82rem; color: var(--muted); background:#fafbfc; border:1px dashed var(--line); border-radius:8px; padding:10px 12px; margin: 0 0 12px; }
+  .filespec code { background:#eef2f7; padding: 1px 5px; border-radius: 4px; }
+
+  ol.steps { margin: 4px 0 14px; padding-left: 20px; }
+  ol.steps li { padding: 3px 0; font-size: 0.92rem; }
+
+  .controls { display:flex; gap:10px; flex-wrap: wrap; margin: 4px 0 18px; }
+  .btn { font: inherit; font-size: 0.85rem; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); background:#fff; color: var(--ink); cursor: pointer; }
+  .btn:hover { background:#f3f5f8; }
+  .btn.print { border-color: var(--accent); color: var(--accent); }
+
+  footer { font-size: 0.78rem; color: var(--muted); margin-top: 24px; border-top: 1px solid var(--line); padding-top: 14px; }
+  a { color: var(--accent); }
+
+  @media print {
+    .progress-bar, .controls { display: none; }
+    body { padding: 0; background:#fff; }
+    section.card { box-shadow: none; border-color:#ccc; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <h1><span class="flag"></span>Hong Kong TTPS — Document Preparation Checklist</h1>
+    <p class="sub">Top Talent Pass Scheme · <strong>Category B</strong> (degree from an eligible university + 3 years' experience) · family group submission.</p>
+    <div class="meta">
+      <span class="pill">Fully online application</span>
+      <span class="pill">Group: up to 9 people</span>
+      <span class="pill">Processing ~4 weeks</span>
+      <span class="pill">Per file: JPEG/PDF/GIF/PNG/TIF, ≤ 5 MB</span>
+    </div>
+  </header>
+
+  <div class="disclaimer">
+    <strong>General information, not immigration advice.</strong> Requirements are based on the
+    Hong Kong Immigration Department TTPS guidance (immd.gov.hk / gov.hk, current as of 2026).
+    Rules change — always confirm the live requirements on the official portal before submitting.
+    This page uses <strong>generic roles</strong>, not personal details.
+  </div>
+
+  <div class="note">
+    <strong>No paper form.</strong> TTPS is submitted entirely online. The principal and each
+    dependant complete and sign an <em>online</em> form inside the e-Service — the only
+    downloadable PDFs are the guidebook and reference lists. A whole family can be filed as one
+    <strong>group submission</strong> (principal + dependants), with a separate fee per person.
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
+    <div class="progress-label"><span id="count">0</span> of <span id="total">0</span> items checked · <span id="pct">0%</span> ready</div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="reset">Reset checklist</button>
+    <button class="btn print" onclick="window.print()">Print / Save as PDF</button>
+    <span style="font-size:0.78rem;color:var(--muted);align-self:center;">Progress is saved in this browser.</span>
+  </div>
+
+  <!-- PRINCIPAL -->
+  <section class="card" data-group="Principal">
+    <h2>Principal applicant <span class="badge principal">Category B</span></h2>
+    <p class="role">The main applicant entering on TTPS Category B (eligible-university degree + ≥3 years' work experience in the past 5 years). No age limit, no income test.</p>
+    <div class="filespec">Upload format per document: <code>JPEG / PDF / GIF / PNG / TIF</code>, <strong>≤ 5 MB each</strong>. Use colour for documents containing photos, grayscale otherwise.</div>
+    <ul class="check">
+      <li>
+        <input type="checkbox" id="p1">
+        <label for="p1"><span class="doc">Recent photograph</span> <span class="tag req">required</span>
+          <span class="hint">One file. Recent, passport-style.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="p2">
+        <label for="p2"><span class="doc">Valid travel document / passport</span> <span class="tag req">required</span>
+          <span class="hint">Personal-particulars page, issue &amp; expiry dates, and any re-entry visa. Up to 5 files.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="p3">
+        <label for="p3"><span class="doc">Bachelor's degree certificate &amp; academic transcript</span> <span class="tag req">required</span>
+          <span class="hint">From a university on the Aggregate List of Eligible Universities. Category B is keyed to the bachelor's degree on the list. Up to 5 files.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="p4">
+        <label for="p4"><span class="doc">Third-party verification proof of the degree</span> <span class="tag req">required</span>
+          <span class="hint">Issued by a recognised credential-verification organisation or the awarding institution, with details allowing ImmD online authentication. Some universities offer online verification (e.g. My eQuals / Digitary) that may simplify this. Up to 5 files.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="p5">
+        <label for="p5"><span class="doc">Proof of work experience (≥3 years in past 5 years)</span> <span class="tag req">required</span>
+          <span class="hint">e.g. employer reference letters stating position and employment dates. Up to 5 files.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="p6">
+        <label for="p6"><span class="doc">Hong Kong identity card</span> <span class="tag opt">optional</span>
+          <span class="hint">Only if you already hold one. One file.</span></label>
+      </li>
+    </ul>
+    <p class="role" style="margin-top:6px;"><strong>Not needed for Category B:</strong> proof of HK$2.5M annual income (Category A only); Letter of Consent from a present working unit (Mainland residents only).</p>
+  </section>
+
+  <!-- SPOUSE -->
+  <section class="card" data-group="Spouse">
+    <h2>Dependant — spouse <span class="badge dep">dependant</span></h2>
+    <p class="role">Married spouse (or a partnership legally recognised where it took place). De facto partners and fiancé(e)s are not eligible. Example below assumes an <em>overseas-Chinese national</em> holding a PRC passport with permanent residence overseas.</p>
+    <ul class="check">
+      <li>
+        <input type="checkbox" id="s1">
+        <label for="s1"><span class="doc">Recent photograph</span> <span class="tag req">required</span>
+          <span class="hint">One file.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="s2">
+        <label for="s2"><span class="doc">Valid travel document / passport</span> <span class="tag req">required</span>
+          <span class="hint">Up to 5 files.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="s3">
+        <label for="s3"><span class="doc">Marriage certificate</span> <span class="tag req">required</span>
+          <span class="hint">Evidence of the genuine relationship to the principal. Up to 5 files.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="s4">
+        <label for="s4"><span class="doc">Proof of overseas residence</span> <span class="tag cond">conditional</span>
+          <span class="hint">For an overseas-Chinese national on a PRC passport: official documents showing overseas conditions / limit of stay (e.g. overseas permanent residence, citizenship, or long-stay visa). Up to 5 files.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="s5">
+        <label for="s5"><span class="doc">Exit-Entry Permit (EEP) with exit endorsement</span> <span class="tag cond">conditional</span>
+          <span class="hint">Required ONLY if the spouse is a current resident of the Mainland. Not required for an overseas-Chinese national (proof of overseas residence is used instead).</span></label>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CHILD -->
+  <section class="card" data-group="Child">
+    <h2>Dependant — child under 18 <span class="badge dep">dependant</span></h2>
+    <p class="role">Unmarried dependent child under 18. Example below assumes a child <em>under 16</em> holding a foreign (non-Mainland) passport.</p>
+    <ul class="check">
+      <li>
+        <input type="checkbox" id="c1">
+        <label for="c1"><span class="doc">Recent photograph</span> <span class="tag req">required</span>
+          <span class="hint">One file.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="c2">
+        <label for="c2"><span class="doc">Valid travel document / passport</span> <span class="tag req">required</span>
+          <span class="hint">Up to 5 files.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="c3">
+        <label for="c3"><span class="doc">Birth certificate showing parents</span> <span class="tag req">required</span>
+          <span class="hint">Evidence of the relationship to the principal/sponsor. Up to 5 files.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="c4">
+        <label for="c4"><span class="doc">Online form signed by a parent / legal guardian</span> <span class="tag req">required</span>
+          <span class="hint">For any dependant under 16, a parent or legal guardian signs the online form.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="c5">
+        <label for="c5"><span class="doc">No EEP / no Letter of Consent</span> <span class="tag opt">note</span>
+          <span class="hint">Not required for a child on a foreign (non-Mainland) passport.</span></label>
+      </li>
+    </ul>
+  </section>
+
+  <!-- TRANSLATIONS & FEES -->
+  <section class="card" data-group="General">
+    <h2>Translations, fees &amp; general items <span class="badge ref">all applicants</span></h2>
+    <ul class="check">
+      <li>
+        <input type="checkbox" id="g1">
+        <label for="g1"><span class="doc">Certified translations</span> <span class="tag cond">if applicable</span>
+          <span class="hint">Any document not in Chinese or English needs a certified true translation by a sworn / court / authorised / official translator.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="g2">
+        <label for="g2"><span class="doc">Application fee — per person</span> <span class="tag req">required</span>
+          <span class="hint">TTPS is a "specified scheme": a non-refundable application fee applies to the principal and each dependant. Payable online (card / PPS / FPS / Mainland e-wallet).</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="g3">
+        <label for="g3"><span class="doc">Visa-issuance fee — per person (on approval)</span> <span class="tag req">required</span>
+          <span class="hint">Paid after approval, before downloading the e-Visa.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="g4">
+        <label for="g4"><span class="doc">All files scanned and under 5 MB each</span> <span class="tag req">required</span>
+          <span class="hint">Check every upload meets the size and format limits before submitting.</span></label>
+      </li>
+    </ul>
+  </section>
+
+  <!-- REFERENCE DOCS -->
+  <section class="card" data-group="Reference">
+    <h2>Reference documents to download (not forms to fill) <span class="badge ref">reference</span></h2>
+    <ul class="check">
+      <li>
+        <input type="checkbox" id="r1">
+        <label for="r1"><span class="doc">TTPS Guidebook (English / Chinese)</span> <span class="tag opt">reference</span>
+          <span class="hint">Master instruction document. Its Annex contains the Letter of Consent form — for Mainland residents only.</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="r2">
+        <label for="r2"><span class="doc">Aggregate List of Eligible Universities</span> <span class="tag opt">reference</span>
+          <span class="hint">Confirm your university is on the current list (the list is updated periodically).</span></label>
+      </li>
+      <li>
+        <input type="checkbox" id="r3">
+        <label for="r3"><span class="doc">List of Third-party Credential Verification Organisations</span> <span class="tag opt">reference</span>
+          <span class="hint">Use if the awarding institution cannot provide ImmD-verifiable online authentication.</span></label>
+      </li>
+    </ul>
+  </section>
+
+  <!-- STEPS -->
+  <section class="card" data-group="Steps">
+    <h2>Application steps</h2>
+    <ol class="steps">
+      <li>Gather and scan all documents above (≤ 5 MB per file).</li>
+      <li>Open the online portal and start a <strong>group submission</strong> (principal + dependants).</li>
+      <li>Fill in and <strong>sign</strong> each online form (a guardian signs for any under-16).</li>
+      <li><strong>Pay</strong> the application fee for each person.</li>
+      <li>Receive the submission acknowledgment; track status online or by phone.</li>
+      <li>Respond to any <strong>supplementary document</strong> request from ImmD.</li>
+      <li>On approval, pay the <strong>visa-issuance fee</strong> and download the <strong>e-Visa</strong>.</li>
+    </ol>
+    <p class="role">Official portal &amp; guidance:
+      <a href="https://www.immd.gov.hk/eng/services/visas/TTPS.html" target="_blank" rel="noopener">immd.gov.hk — TTPS</a> ·
+      <a href="https://www.gov.hk/en/nonresidents/visarequire/visasentrypermits/applyttps.htm" target="_blank" rel="noopener">gov.hk — Apply for TTPS</a> ·
+      <a href="https://www.immd.gov.hk/eng/services/fee-tables/index.html" target="_blank" rel="noopener">fee table</a>.
+    </p>
+  </section>
+
+  <footer>
+    Built as a personal preparation aid. Generic roles only; confirm all requirements and fees on the
+    official Hong Kong Immigration Department website before submitting. Sources: ImmD TTPS pages and the
+    official TTPS Guidebook (2026).
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('ul.check input[type="checkbox"]'));
+    var KEY = 'hk-ttps-checklist-v1';
+    var fill = document.getElementById('fill');
+    var count = document.getElementById('count');
+    var total = document.getElementById('total');
+    var pct = document.getElementById('pct');
+    total.textContent = boxes.length;
+
+    function save() {
+      var state = {};
+      boxes.forEach(function (b) { state[b.id] = b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function load() {
+      try {
+        var state = JSON.parse(localStorage.getItem(KEY) || '{}');
+        boxes.forEach(function (b) { if (state[b.id]) b.checked = true; });
+      } catch (e) {}
+    }
+    function refresh() {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      var p = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+      fill.style.width = p + '%';
+      count.textContent = done;
+      pct.textContent = p + '%';
+      boxes.forEach(function (b) {
+        var li = b.closest('li');
+        if (li) li.classList.toggle('done', b.checked);
+      });
+    }
+    boxes.forEach(function (b) {
+      b.addEventListener('change', function () { save(); refresh(); });
+    });
+    document.getElementById('reset').addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; });
+      save(); refresh();
+    });
+    load();
+    refresh();
+  })();
+</script>
+</body>
+</html>
